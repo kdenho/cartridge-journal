@@ -46,3 +46,5 @@ game.onchange=()=>{query.value='';offset=0;render()};query.oninput=()=>{offset=0
 backup.onclick=()=>{const csv=['Game,Regional number,Species,Owned,Regular,Shiny'];for(const [name,list] of Object.entries(dex))list.forEach((s,i)=>csv.push([name,regionalNumber(name,i),s,owned[name]?.[s]?'yes':'no',catchTypes(owned[name]?.[s]).regular?'yes':'no',catchTypes(owned[name]?.[s]).shiny?'yes':'no'].join(',')));const url=URL.createObjectURL(new Blob([csv.join('\n')],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='my-cartridges.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 switchCollection();
 </script></html>
+
+
